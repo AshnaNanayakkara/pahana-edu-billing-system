@@ -1,58 +1,51 @@
 package com.pahanaEdu.registration;
 
 import java.io.IOException;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-
-import javax.servlet.RequestDispatcher;
-import javax.servlet.ServletException;
+import java.sql.*;
+import javax.servlet.*;
 import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import javax.servlet.http.*;
 
 @WebServlet("/login")
 public class Login extends HttpServlet {
-    private static final long serialVersionUID = 1L;
-
     protected void doPost(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
 
         String uemail = request.getParameter("username");
         String upwd = request.getParameter("password");
         HttpSession session = request.getSession();
-        RequestDispatcher dispatcher = null;
+        RequestDispatcher dispatcher;
 
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection(
+                    "jdbc:mysql://localhost:3306/pahanaEdu?useSSL=false", "root", "2001");
 
-            try (Connection con = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/pahanaEdu?useSSL=false", "root", "2001")) {
+            PreparedStatement pst = con.prepareStatement(
+                    "SELECT * FROM users WHERE uemail = ? AND upwd = ?");
+            pst.setString(1, uemail);
+            pst.setString(2, upwd);
 
-                PreparedStatement pst = con.prepareStatement(
-                    "SELECT * FROM users WHERE uemail = ? AND upwd = ?"
-                );
-                pst.setString(1, uemail);
-                pst.setString(2, upwd);
+            ResultSet rs = pst.executeQuery();
 
-                ResultSet rs = pst.executeQuery();
+            if (rs.next()) {
+                // Store only minimal session info (userId & name)
+                session.setAttribute("userId", rs.getInt("id"));
+                session.setAttribute("name", rs.getString("uname"));
 
-                if (rs.next()) {
-                    session.setAttribute("name", rs.getString("uname"));
-                    dispatcher = request.getRequestDispatcher("index.jsp");
-                } else {
-                    request.setAttribute("status", "failed");
-                    dispatcher = request.getRequestDispatcher("login.jsp");
-                }
-
+                // Redirect to home/index page
+                response.sendRedirect("items");
+            } else {
+                request.setAttribute("status", "failed");
+                dispatcher = request.getRequestDispatcher("login.jsp");
                 dispatcher.forward(request, response);
             }
 
-        } catch (ClassNotFoundException | SQLException e) {
+            rs.close();
+            pst.close();
+            con.close();
+
+        } catch (Exception e) {
             e.printStackTrace();
             request.setAttribute("status", "error");
             dispatcher = request.getRequestDispatcher("login.jsp");
