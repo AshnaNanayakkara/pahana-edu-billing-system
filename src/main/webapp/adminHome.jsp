@@ -106,9 +106,20 @@
     </div>
 
     <div class="card">
+        <h3>Add Products</h3>
+        <p>Add products.</p>
+        <a href="addProduct.jsp">Add Products</a>
+    </div>
+    
+    <div class="card">
         <h3>Manage Products</h3>
         <p>View, add, update, and delete products.</p>
-        <a href="addProduct.jsp">Manage Products</a>
+        <a href="ViewEditDeleteProducts.jsp">Manage Products</a>
+    </div>
+    <div class="card">
+        <h3>Manage Orders</h3>
+        <p>Manage Ordes.</p>
+        <a href="ViewEditDeleteProducts.jsp">Manage Ordes</a>
     </div>
 </div>
 

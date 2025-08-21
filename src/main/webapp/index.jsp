@@ -102,7 +102,7 @@ h2.section-title{text-align:center;margin-bottom:20px;font-size:28px;}
 <section class="hero">
   <h1>Welcome, <%= customerName %>!</h1>
   <p>Discover top books and stationery items for school and college</p>
-  <a href="#products">Shop Now</a>
+  <a href="products.jsp">Shop Now</a>
 </section>
 
 <div class="container">
