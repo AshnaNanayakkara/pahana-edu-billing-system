@@ -14,16 +14,22 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <title>Your Cart</title>
 <style>
-
 body {
     font-family: Arial, sans-serif;
     background: #f9fafb;
     margin: 0;
     padding: 0;
 }
+
+h2 {
+    text-align: center; 
+    margin-top: 20px;
+    color: #2563eb;
+}
+
 table { 
     width: 80%; 
-    margin: auto; 
+    margin: 20px auto; 
     border-collapse: collapse; 
     background: #fff; 
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
@@ -54,67 +60,96 @@ img {
 .actions a:hover, .actions button:hover { 
     opacity:0.8; 
 }
-.total { 
-    width:80%; 
-    margin:auto; 
-    text-align:right; 
-    margin-top:20px; 
-    font-size:18px; 
-    font-weight:bold; 
+
+/* Total and Buy Now Button */
+.total-buy-container {
+    width: 80%;
+    margin: 30px auto;
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
 }
+
+.total-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: #111827;
+}
+
+.buy-btn {
+    padding: 12px 25px;
+    background-color: #10b981; /* green */
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.buy-btn:hover {
+    background-color: #059669;
+}
+
 /* Floating Buttons */
-        .floating-btn {
-            position: fixed;
-            bottom: 20px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 20px;
-            box-shadow: var(--shadow);
-            cursor: pointer;
-            text-decoration: none;
-            transition: background 0.2s;
-        }
-        .cart-btn {
-            right: 20px;
-            background: #f59e0b; /* amber */
-        }
-        .cart-btn:hover { background: #b45309; }
-        .home-btn {
-            right: 80px;
-            background: #2563eb;
-        }
-        .home-btn:hover { background: #1e40af; }
-        .floating-btn::after {
-            content: attr(data-tooltip);
-            position: absolute;
-            bottom: 60px;
-            background: rgba(0,0,0,0.7);
-            color: #fff;
-            padding: 5px 10px;
-            font-size: 13px;
-            border-radius: 6px;
-            white-space: nowrap;
-            opacity: 0;
-            transition: opacity 0.2s;
-        }
-        .floating-btn:hover::after {
-            opacity: 1;
-        }
-
-
+.floating-btn {
+    position: fixed;
+    bottom: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.cart-btn {
+    right: 20px;
+    background: #f59e0b; /* amber */
+}
+.cart-btn:hover { background: #b45309; }
+.home-btn {
+    right: 80px;
+    background: #2563eb;
+}
+.home-btn:hover { background: #1e40af; }
+.floating-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 60px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.floating-btn:hover::after {
+    opacity: 1;
+}
 </style>
 </head>
 <body>
-<h2 style="text-align:center; margin-top:20px;">Your Shopping Cart</h2>
+
+<h2>Your Shopping Cart</h2>
 
 <table>
 <tr>
-    <th>Image</th><th>Name</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th>Actions</th>
+    <th>Image</th>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Subtotal</th>
+    <th>Actions</th>
 </tr>
 <c:forEach var="item" items="${cartItems}">
 <tr>
@@ -134,9 +169,14 @@ img {
 </c:forEach>
 </table>
 
-<div class="total">
-    Total: LKR ${total}
+<!-- Total and Buy Now -->
+<div class="total-buy-container">
+    <span class="total-text">Total: LKR ${total}</span>
+    <form action="buyCart" method="post" style="display:inline;">
+        <button type="submit" class="buy-btn">Buy Now</button>
+    </form>
 </div>
+
 <!-- Floating Buttons -->
 <a href="products.jsp" class="floating-btn cart-btn" data-tooltip="View Products">
   <i class="fa fa-shopping-cart"></i>

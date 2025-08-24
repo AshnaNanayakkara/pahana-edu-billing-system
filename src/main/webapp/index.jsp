@@ -1,4 +1,5 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <%@ page import="java.sql.*, java.util.*" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ page session="true" %>
@@ -61,7 +62,7 @@ header .user-info a:hover { opacity: 0.85; }
                 url('images/bookshop.jpg') center/cover no-repeat;
     color: #fff;
     text-align: center;
-    padding: 100px 20px 80px 20px; /* increased top padding so header fully visible */
+    padding: 100px 20px 80px 20px;
     border-radius: 0 0 40px 40px;
     box-shadow: 0 6px 15px rgba(0,0,0,0.1);
 }
@@ -107,19 +108,25 @@ header .user-info a:hover { opacity: 0.85; }
 
 /* Floating Buttons */
 .floating-btn {
-    position: fixed; bottom: 20px; width: 50px; height: 50px; border-radius: 50%;
+    position: fixed; width: 50px; height: 50px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center; text-decoration: none;
     font-size: 22px; font-weight: bold; color: #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
     cursor: pointer; transition: 0.2s;
 }
-.help-float { background: var(--secondary); right: 20px; }
+.help-float { background: var(--secondary); right: 20px; bottom: 20px; }
 .help-float:hover { background: #1e3262; }
-.help-float::after { content: "Need Help?"; position: absolute; bottom: 60px; right: 0; background: var(--secondary); color:#fff; padding: 5px 10px; font-size:14px; border-radius:6px; opacity:0; transition:0.2s; }
+.help-float::after { content: "Need Help?"; position: absolute; bottom: 60px; right: 0; background: var(--secondary); color:#fff; padding:5px 10px; font-size:14px; border-radius:6px; opacity:0; transition:0.2s; }
 .help-float:hover::after { opacity:1; }
-.cart-float { background: var(--accent); right: 80px; }
+
+.cart-float { background: var(--accent); right: 80px; bottom: 20px; }
 .cart-float:hover { background: #b45309; }
 .cart-float::after { content: "View Cart"; position: absolute; bottom: 60px; right:0; background: var(--accent); color:#fff; padding:5px 10px; font-size:14px; border-radius:6px; opacity:0; transition:0.2s; }
 .cart-float:hover::after { opacity:1; }
+
+.status-float { background: #10b981; left: 20px; bottom: 20px; }
+.status-float:hover { background: #059669; }
+.status-float::after { content: "Order Status"; position: absolute; bottom: 60px; left:0; background: #10b981; color:#fff; padding:5px 10px; font-size:14px; border-radius:6px; opacity:0; transition:0.2s; }
+.status-float:hover::after { opacity:1; }
 </style>
 </head>
 <body>
@@ -166,6 +173,7 @@ header .user-info a:hover { opacity: 0.85; }
 <!-- Floating Buttons -->
 <a href="help.jsp" class="floating-btn help-float">?</a>
 <a href="viewCart" class="floating-btn cart-float"><i class="fa fa-shopping-cart"></i></a>
+<a href="orderStatus.jsp" class="floating-btn status-float">📦</a>
 
 </body>
 </html>
