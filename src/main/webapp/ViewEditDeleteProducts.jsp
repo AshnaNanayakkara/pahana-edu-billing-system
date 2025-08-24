@@ -45,6 +45,8 @@
 <html>
 <head>
     <title>Manage Products</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    
     <style>
         table { border-collapse: collapse; width: 90%; margin: 20px auto; }
         th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
@@ -79,6 +81,7 @@
                    onclick="return confirm('Are you sure?')">Delete</a>
             </td>
         </tr>
+        
         <% } %>
     </table>
 
@@ -95,9 +98,10 @@
             Category: <input type="text" name="category" value="<%= editProduct.getCategory() %>"/><br>
             Image URL: <input type="text" name="image" value="<%= editProduct.getImage() %>"/><br>
             <input type="submit" value="Update"/>
-        </form>
+        </form>        
     </div>
     <% } %>
-
+    <a href="adminHome.jsp" class="btn btn-secondary mt-3">Back to Dashboard</a>
+    
 </body>
 </html>

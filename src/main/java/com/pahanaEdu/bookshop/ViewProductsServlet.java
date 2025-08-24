@@ -7,7 +7,7 @@ import javax.servlet.*;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.*;
 
-@WebServlet("/ViewProductsServlet")
+@WebServlet("/viewProducts")
 public class ViewProductsServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
@@ -40,7 +40,7 @@ public class ViewProductsServlet extends HttpServlet {
         }
 
         request.setAttribute("products", products);
-        RequestDispatcher dispatcher = request.getRequestDispatcher("viewProducts.jsp");
+        RequestDispatcher dispatcher = request.getRequestDispatcher("index.jsp");
         dispatcher.forward(request, response);
     }
 }

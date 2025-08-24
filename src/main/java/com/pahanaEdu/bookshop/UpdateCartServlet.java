@@ -16,19 +16,30 @@ import javax.servlet.http.HttpServletResponse;
  */
 @WebServlet("/updateCart")
 public class UpdateCartServlet extends HttpServlet {
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        int id = Integer.parseInt(request.getParameter("id"));
-        int quantity = Integer.parseInt(request.getParameter("quantity"));
+    private static final String URL = "jdbc:mysql://localhost:3306/pahanaEdu?useSSL=false";
+    private static final String USER = "root";
+    private static final String PASSWORD = "2001";
 
-        try (Connection con = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/pahanaEdu?useSSL=false", "root", "2001")) {
-            String sql = "UPDATE cart SET quantity=? WHERE id=?";
-            PreparedStatement ps = con.prepareStatement(sql);
-            ps.setInt(1, quantity);
-            ps.setInt(2, id);
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        int cartId = Integer.parseInt(request.getParameter("cartId"));
+        int qty = Integer.parseInt(request.getParameter("quantity"));
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection(URL, USER, PASSWORD);
+
+            PreparedStatement ps = con.prepareStatement("UPDATE cart SET quantity=? WHERE id=?");
+            ps.setInt(1, qty);
+            ps.setInt(2, cartId);
             ps.executeUpdate();
-        } catch (Exception e) { e.printStackTrace(); }
+            con.close();
 
-        response.sendRedirect("viewCart");
+            response.sendRedirect("viewCart");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
+

@@ -5,10 +5,11 @@ public class Product {
     private String name;
     private String description;
     private double price;
-    private String image;
     private String category;
     private int stockQuantity;
+    private String image;
 
+    // Getters and setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
@@ -21,12 +22,12 @@ public class Product {
     public double getPrice() { return price; }
     public void setPrice(double price) { this.price = price; }
 
-    public String getImage() { return image; }
-    public void setImage(String image) { this.image = image; }
-
     public String getCategory() { return category; }
     public void setCategory(String category) { this.category = category; }
 
     public int getStockQuantity() { return stockQuantity; }
     public void setStockQuantity(int stockQuantity) { this.stockQuantity = stockQuantity; }
+
+    public String getImage() { return image; }
+    public void setImage(String image) { this.image = image; }
 }

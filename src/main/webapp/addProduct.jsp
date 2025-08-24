@@ -46,8 +46,9 @@
             <label class="form-label">Image URL</label>
             <input type="text" name="image" class="form-control">
         </div>
-        <button type="submit" class="btn btn-primary">Add Product</button>
+        <button type="submit" class="btn btn-primary">Add Product</button>                
     </form>
+   <a href="adminHome.jsp" class="btn btn-secondary mt-3">Back to Dashboard</a>
 </div>
 </body>
 </html>

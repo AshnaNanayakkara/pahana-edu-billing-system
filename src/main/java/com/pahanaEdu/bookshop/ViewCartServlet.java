@@ -1,49 +1,62 @@
 package com.pahanaEdu.bookshop;
 
 import java.io.IOException;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import javax.servlet.ServletException;
+import java.sql.*;
+import java.util.*;
+import javax.servlet.*;
 import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.*;
 
-/**
- * Servlet implementation class ViewCartServlet
- */
 @WebServlet("/viewCart")
 public class ViewCartServlet extends HttpServlet {
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        int userId = (int) request.getSession().getAttribute("id");
-        List<Map<String,Object>> cartItems = new ArrayList<>();
+    private static final String URL = "jdbc:mysql://localhost:3306/pahanaEdu?useSSL=false";
+    private static final String USER = "root";
+    private static final String PASSWORD = "2001";
 
-        try (Connection con = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/pahanaEdu?useSSL=false", "root", "2001")) {
-            String sql = "SELECT c.id, p.name, p.price, c.quantity, (p.price*c.quantity) as total " +
-                         "FROM cart c JOIN products p ON c.product_id = p.id WHERE c.user_id=?";
-            PreparedStatement ps = con.prepareStatement(sql);
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        Integer userId = (session != null) ? (Integer) session.getAttribute("userId") : null;
+
+        if (userId == null) {
+            response.sendRedirect("login.jsp");
+            return;
+        }
+
+        List<CartItem> cartItems = new ArrayList<>();
+        double total = 0.0;
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection(URL, USER, PASSWORD);
+
+            PreparedStatement ps = con.prepareStatement(
+                "SELECT c.id, c.quantity, p.name, p.price, p.image " +
+                "FROM cart c JOIN products p ON c.product_id = p.id WHERE c.user_id=?");
             ps.setInt(1, userId);
             ResultSet rs = ps.executeQuery();
-            while(rs.next()){
-                Map<String,Object> item = new HashMap<>();
-                item.put("id", rs.getInt("id"));
-                item.put("name", rs.getString("name"));
-                item.put("price", rs.getDouble("price"));
-                item.put("quantity", rs.getInt("quantity"));
-                item.put("total", rs.getDouble("total"));
+
+            while (rs.next()) {
+                CartItem item = new CartItem();
+                item.setCartId(rs.getInt("id"));
+                item.setName(rs.getString("name"));
+                item.setPrice(rs.getDouble("price"));
+                item.setImage(rs.getString("image"));
+                item.setQuantity(rs.getInt("quantity"));
                 cartItems.add(item);
+
+                total += rs.getDouble("price") * rs.getInt("quantity");
             }
-        } catch (Exception e) { e.printStackTrace(); }
+
+            con.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
         request.setAttribute("cartItems", cartItems);
-        request.getRequestDispatcher("cart.jsp").forward(request, response);
+        request.setAttribute("total", total);
+        RequestDispatcher rd = request.getRequestDispatcher("viewCart.jsp");
+        rd.forward(request, response);
     }
 }

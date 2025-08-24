@@ -13,7 +13,7 @@ public class Login extends HttpServlet {
 
         String uemail = request.getParameter("username");
         String upwd = request.getParameter("password");
-        HttpSession session = request.getSession();
+        HttpSession session = request.getSession(true); // ensure session exists
         RequestDispatcher dispatcher;
 
         try {
@@ -29,12 +29,9 @@ public class Login extends HttpServlet {
             ResultSet rs = pst.executeQuery();
 
             if (rs.next()) {
-                // Store only minimal session info (userId & name)
-                session.setAttribute("userId", rs.getInt("id"));
+                session.setAttribute("userId", rs.getInt("id"));   // keep consistent
                 session.setAttribute("name", rs.getString("uname"));
-
-                // Redirect to home/index page
-                response.sendRedirect("items");
+                response.sendRedirect("index.jsp");
             } else {
                 request.setAttribute("status", "failed");
                 dispatcher = request.getRequestDispatcher("login.jsp");

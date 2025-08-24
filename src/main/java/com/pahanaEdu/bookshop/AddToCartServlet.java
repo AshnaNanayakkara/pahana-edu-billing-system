@@ -1,49 +1,64 @@
 package com.pahanaEdu.bookshop;
 
 import java.io.IOException;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.util.HashMap;
-import java.util.Map;
-
-import javax.servlet.ServletException;
+import java.sql.*;
+import javax.servlet.*;
 import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import javax.servlet.http.*;
 
-/**
- * Servlet implementation class AddToCartServlet
- */
 @WebServlet("/addToCart")
 public class AddToCartServlet extends HttpServlet {
-    private static final long serialVersionUID = 1L;
+    private static final String URL = "jdbc:mysql://localhost:3306/pahanaEdu?useSSL=false";
+    private static final String USER = "root";
+    private static final String PASSWORD = "2001";
 
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        HttpSession session = request.getSession();
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
 
-        // Read product id from URL
-        int id = Integer.parseInt(request.getParameter("id"));
+        HttpSession session = request.getSession(false);
+        Integer userId = (session != null) ? (Integer) session.getAttribute("userId") : null;
 
-        // Get the cart from session (or create new if null)
-        @SuppressWarnings("unchecked")
-        Map<Integer, Integer> cart = (Map<Integer, Integer>) session.getAttribute("cart");
-        if (cart == null) {
-            cart = new HashMap<>();
+        if (userId == null) {
+            response.sendRedirect("login.jsp");
+            return;
         }
 
-        // Add product into cart (increase quantity if already exists)
-        cart.put(id, cart.getOrDefault(id, 0) + 1);
+        int productId = Integer.parseInt(request.getParameter("id"));
 
-        // Save back into session
-        session.setAttribute("cart", cart);
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection(URL, USER, PASSWORD);
 
-        // Optionally store count
-        session.setAttribute("cartCount", cart.size());
+            PreparedStatement ps = con.prepareStatement(
+                "SELECT * FROM cart WHERE user_id=? AND product_id=?");
+            ps.setInt(1, userId);
+            ps.setInt(2, productId);
+            ResultSet rs = ps.executeQuery();
 
-        // Redirect back to product list
-        response.sendRedirect("products.jsp");
+            if (rs.next()) {
+                PreparedStatement ps2 = con.prepareStatement(
+                    "UPDATE cart SET quantity = quantity + 1 WHERE user_id=? AND product_id=?");
+                ps2.setInt(1, userId);
+                ps2.setInt(2, productId);
+                ps2.executeUpdate();
+                ps2.close();
+            } else {
+                PreparedStatement ps3 = con.prepareStatement(
+                    "INSERT INTO cart (user_id, product_id, quantity) VALUES (?, ?, 1)");
+                ps3.setInt(1, userId);
+                ps3.setInt(2, productId);
+                ps3.executeUpdate();
+                ps3.close();
+            }
+
+            rs.close();
+            ps.close();
+            con.close();
+            response.sendRedirect("viewCart");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            response.getWriter().println("Error adding to cart");
+        }
     }
 }
